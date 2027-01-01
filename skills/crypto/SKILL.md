@@ -11,6 +11,16 @@ metadata:
 
 Production cryptocurrency market-data and execution engineering enforcing fixed-point Decimal accounting, L2 orderbook slippage bounds, stale-quote circuit breakers, and recvWindow-guarded HMAC-SHA256 API signing.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-crypto.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/crypto/scripts/check-crypto.mjs --json || node "$HOME/.agents/skills/crypto/scripts/check-crypto.mjs" --json || node "%USERPROFILE%/.agents/skills/crypto/scripts/check-crypto.mjs" --json || node .claude/skills/crypto/scripts/check-crypto.mjs --json || node .cursor/skills/crypto/scripts/check-crypto.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/crypto/scripts/check-crypto.mjs`, `.claude/skills/crypto/scripts/check-crypto.mjs`, `.cursor/skills/crypto/scripts/check-crypto.mjs` and global `-g` installs at `~/.agents/skills/crypto/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Quantizing order quantities and limit prices strictly to exchange `stepSize` and `tickSize` filters with `ROUND_DOWN`
 - Auditing crypto portfolio PnL, fee deduction, and funding-rate ledgers to remove IEEE-754 floating-point drift
 - Hardening exchange API key scoping (trade-only permissions, IP allowlists, zero withdrawal rights, secrets rotation)
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-crypto.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/crypto/scripts/check-crypto.mjs --json || node .claude/skills/crypto/scripts/check-crypto.mjs --json || node .cursor/skills/crypto/scripts/check-crypto.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/crypto/scripts/check-crypto.mjs`, `.claude/skills/crypto/scripts/check-crypto.mjs`, or `.cursor/skills/crypto/scripts/check-crypto.mjs`.)*
 
 ## Architecture & Implementation Rules
 

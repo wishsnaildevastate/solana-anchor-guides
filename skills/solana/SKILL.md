@@ -11,6 +11,16 @@ metadata:
 
 Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump derivation, checked u64 lamport arithmetic, SPL Token2022 CPIs, and compute-unit discipline.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-solana.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/solana/scripts/check-solana.mjs --json || node "$HOME/.agents/skills/solana/scripts/check-solana.mjs" --json || node "%USERPROFILE%/.agents/skills/solana/scripts/check-solana.mjs" --json || node .claude/skills/solana/scripts/check-solana.mjs --json || node .cursor/skills/solana/scripts/check-solana.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/solana/scripts/check-solana.mjs`, `.claude/skills/solana/scripts/check-solana.mjs`, `.cursor/skills/solana/scripts/check-solana.mjs` and global `-g` installs at `~/.agents/skills/solana/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Executing SPL Tokens and Token2022 `transfer_checked` CPIs signed by vault PDAs via `invoke_signed`
 - Optimizing Solana transaction landing with explicit `ComputeBudgetInstruction` unit limits and priority fees
 - Auditing rent-exempt account allocation, zero-copy deserialization bounds, and safe account-closing zeroization
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-solana.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/solana/scripts/check-solana.mjs --json || node .claude/skills/solana/scripts/check-solana.mjs --json || node .cursor/skills/solana/scripts/check-solana.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/solana/scripts/check-solana.mjs`, `.claude/skills/solana/scripts/check-solana.mjs`, or `.cursor/skills/solana/scripts/check-solana.mjs`.)*
 
 ## Architecture & Implementation Rules
 

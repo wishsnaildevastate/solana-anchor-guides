@@ -11,6 +11,16 @@ metadata:
 
 Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard tokens handling, ERC-4626 inflation guards, and Foundry stateful invariant testing.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-defi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/defi/scripts/check-defi.mjs --json || node "$HOME/.agents/skills/defi/scripts/check-defi.mjs" --json || node "%USERPROFILE%/.agents/skills/defi/scripts/check-defi.mjs" --json || node .claude/skills/defi/scripts/check-defi.mjs --json || node .cursor/skills/defi/scripts/check-defi.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/defi/scripts/check-defi.mjs`, `.claude/skills/defi/scripts/check-defi.mjs`, `.cursor/skills/defi/scripts/check-defi.mjs` and global `-g` installs at `~/.agents/skills/defi/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Eliminating reentrancy, first-depositor share inflation, oracle staleness, and non-standard ERC-20 return bugs
 - Writing stateful Foundry invariant and fuzz test suites (`forge test`) verifying solvency and share conservation
 - Hardening slippage bounds, transaction deadlines, custom errors, and immutable role boundaries
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-defi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/defi/scripts/check-defi.mjs --json || node .claude/skills/defi/scripts/check-defi.mjs --json || node .cursor/skills/defi/scripts/check-defi.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/defi/scripts/check-defi.mjs`, `.claude/skills/defi/scripts/check-defi.mjs`, or `.cursor/skills/defi/scripts/check-defi.mjs`.)*
 
 ## Architecture & Implementation Rules
 

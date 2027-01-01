@@ -11,6 +11,16 @@ metadata:
 
 Production Stripe integration patterns enforcing raw-body webhook signature verification, transactional event-ID deduplication, integer minor-unit accounting, and server-authoritative entitlement reconciliation.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-stripe.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/stripe/scripts/check-stripe.mjs --json || node "$HOME/.agents/skills/stripe/scripts/check-stripe.mjs" --json || node "%USERPROFILE%/.agents/skills/stripe/scripts/check-stripe.mjs" --json || node .claude/skills/stripe/scripts/check-stripe.mjs --json || node .cursor/skills/stripe/scripts/check-stripe.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/stripe/scripts/check-stripe.mjs`, `.claude/skills/stripe/scripts/check-stripe.mjs`, `.cursor/skills/stripe/scripts/check-stripe.mjs` and global `-g` installs at `~/.agents/skills/stripe/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Handling Strong Customer Authentication (SCA / 3DS2) and asynchronous payment methods without trusting success URLs
 - Reconciling multi-currency integer minor units (`amount_paid`, `currency`) and tax breakdown objects accurately
 - Migrating Stripe API versions safely with pinned `apiVersion` strings and webhook event schema guards
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-stripe.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/stripe/scripts/check-stripe.mjs --json || node .claude/skills/stripe/scripts/check-stripe.mjs --json || node .cursor/skills/stripe/scripts/check-stripe.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/stripe/scripts/check-stripe.mjs`, `.claude/skills/stripe/scripts/check-stripe.mjs`, or `.cursor/skills/stripe/scripts/check-stripe.mjs`.)*
 
 ## Architecture & Implementation Rules
 

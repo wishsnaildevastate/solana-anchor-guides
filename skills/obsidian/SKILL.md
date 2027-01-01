@@ -11,6 +11,16 @@ metadata:
 
 Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-obsidian.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/obsidian/scripts/check-obsidian.mjs --json || node "$HOME/.agents/skills/obsidian/scripts/check-obsidian.mjs" --json || node "%USERPROFILE%/.agents/skills/obsidian/scripts/check-obsidian.mjs" --json || node .claude/skills/obsidian/scripts/check-obsidian.mjs --json || node .cursor/skills/obsidian/scripts/check-obsidian.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/obsidian/scripts/check-obsidian.mjs`, `.claude/skills/obsidian/scripts/check-obsidian.mjs`, `.cursor/skills/obsidian/scripts/check-obsidian.mjs` and global `-g` installs at `~/.agents/skills/obsidian/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Structuring reusable Templater/Core templates with callouts (`> [!abstract]`), wikilinks, and `^block-id` anchors
 - Auditing Obsidian vaults for orphan notes, unresolved wikilinks, duplicate aliases, and inconsistent tag taxonomies
 - Configuring `.obsidian/` ignore policies and portable relative attachment paths for clean Git/Sync collaboration
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-obsidian.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/obsidian/scripts/check-obsidian.mjs --json || node .claude/skills/obsidian/scripts/check-obsidian.mjs --json || node .cursor/skills/obsidian/scripts/check-obsidian.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/obsidian/scripts/check-obsidian.mjs`, `.claude/skills/obsidian/scripts/check-obsidian.mjs`, or `.cursor/skills/obsidian/scripts/check-obsidian.mjs`.)*
 
 ## Architecture & Implementation Rules
 

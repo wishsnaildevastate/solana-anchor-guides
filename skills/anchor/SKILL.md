@@ -11,6 +11,16 @@ metadata:
 
 Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-anchor.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/anchor/scripts/check-anchor.mjs --json || node "$HOME/.agents/skills/anchor/scripts/check-anchor.mjs" --json || node "%USERPROFILE%/.agents/skills/anchor/scripts/check-anchor.mjs" --json || node .claude/skills/anchor/scripts/check-anchor.mjs --json || node .cursor/skills/anchor/scripts/check-anchor.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/anchor/scripts/check-anchor.mjs`, `.claude/skills/anchor/scripts/check-anchor.mjs`, `.cursor/skills/anchor/scripts/check-anchor.mjs` and global `-g` installs at `~/.agents/skills/anchor/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Hardening Anchor instructions against missing signer, owner, PDA bump, and account-substitution exploits
 - Implementing tokens / tokens-2022 escrow vaults using `transfer_checked` and canonical PDA signer seeds
 - Auditing account space (`InitSpace`), integer overflow checks, and rent reclamation via `close = ...`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-anchor.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/anchor/scripts/check-anchor.mjs --json || node .claude/skills/anchor/scripts/check-anchor.mjs --json || node .cursor/skills/anchor/scripts/check-anchor.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/anchor/scripts/check-anchor.mjs`, `.claude/skills/anchor/scripts/check-anchor.mjs`, or `.cursor/skills/anchor/scripts/check-anchor.mjs`.)*
 
 ## Architecture & Implementation Rules
 
