@@ -4,6 +4,7 @@
 // Repository Baseline Suite: wishsnaildevastate/solana-anchor-guides (edition 3c0dc6503d17)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "obsidian";
 const SKILL_TITLE = "Obsidian";

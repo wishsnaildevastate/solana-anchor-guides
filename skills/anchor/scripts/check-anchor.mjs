@@ -4,6 +4,7 @@
 // Repository Baseline Suite: wishsnaildevastate/solana-anchor-guides (edition c8f90a349bb1)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "anchor";
 const SKILL_TITLE = "Anchor";

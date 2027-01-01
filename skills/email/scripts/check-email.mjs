@@ -4,6 +4,7 @@
 // Repository Baseline Suite: wishsnaildevastate/solana-anchor-guides (edition 1b5b45ae5dc3)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "email";
 const SKILL_TITLE = "Email";
