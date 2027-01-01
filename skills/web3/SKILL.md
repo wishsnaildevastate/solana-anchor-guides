@@ -16,10 +16,10 @@ Production EVM Web3 client and indexing architecture using viem fallback RPC tra
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-web3.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/web3/scripts/check-web3.mjs --json || node "$HOME/.agents/skills/web3/scripts/check-web3.mjs" --json || node "%USERPROFILE%/.agents/skills/web3/scripts/check-web3.mjs" --json || node .claude/skills/web3/scripts/check-web3.mjs --json || node .cursor/skills/web3/scripts/check-web3.mjs --json
+node .agents/skills/web3/scripts/check-web3.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/web3/scripts/check-web3.mjs`, `.claude/skills/web3/scripts/check-web3.mjs`, `.cursor/skills/web3/scripts/check-web3.mjs` and global `-g` installs at `~/.agents/skills/web3/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/web3/scripts/check-web3.mjs --json` or `node .cursor/skills/web3/scripts/check-web3.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-web3.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

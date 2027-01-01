@@ -16,10 +16,10 @@ Production native Solana program engineering covering strict account-owner/signe
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-solana.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/solana/scripts/check-solana.mjs --json || node "$HOME/.agents/skills/solana/scripts/check-solana.mjs" --json || node "%USERPROFILE%/.agents/skills/solana/scripts/check-solana.mjs" --json || node .claude/skills/solana/scripts/check-solana.mjs --json || node .cursor/skills/solana/scripts/check-solana.mjs --json
+node .agents/skills/solana/scripts/check-solana.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/solana/scripts/check-solana.mjs`, `.claude/skills/solana/scripts/check-solana.mjs`, `.cursor/skills/solana/scripts/check-solana.mjs` and global `-g` installs at `~/.agents/skills/solana/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/solana/scripts/check-solana.mjs --json` or `node .cursor/skills/solana/scripts/check-solana.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-solana.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

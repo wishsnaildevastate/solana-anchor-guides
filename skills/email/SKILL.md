@@ -16,10 +16,10 @@ Production transactional email architecture enforcing strict SPF/DKIM/DMARC alig
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-email.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/email/scripts/check-email.mjs --json || node "$HOME/.agents/skills/email/scripts/check-email.mjs" --json || node "%USERPROFILE%/.agents/skills/email/scripts/check-email.mjs" --json || node .claude/skills/email/scripts/check-email.mjs --json || node .cursor/skills/email/scripts/check-email.mjs --json
+node .agents/skills/email/scripts/check-email.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/email/scripts/check-email.mjs`, `.claude/skills/email/scripts/check-email.mjs`, `.cursor/skills/email/scripts/check-email.mjs` and global `-g` installs at `~/.agents/skills/email/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/email/scripts/check-email.mjs --json` or `node .cursor/skills/email/scripts/check-email.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-email.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

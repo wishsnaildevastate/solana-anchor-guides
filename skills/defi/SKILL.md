@@ -16,10 +16,10 @@ Production DeFi smart contract architecture enforcing Checks-Effects-Interaction
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-defi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/defi/scripts/check-defi.mjs --json || node "$HOME/.agents/skills/defi/scripts/check-defi.mjs" --json || node "%USERPROFILE%/.agents/skills/defi/scripts/check-defi.mjs" --json || node .claude/skills/defi/scripts/check-defi.mjs --json || node .cursor/skills/defi/scripts/check-defi.mjs --json
+node .agents/skills/defi/scripts/check-defi.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/defi/scripts/check-defi.mjs`, `.claude/skills/defi/scripts/check-defi.mjs`, `.cursor/skills/defi/scripts/check-defi.mjs` and global `-g` installs at `~/.agents/skills/defi/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/defi/scripts/check-defi.mjs --json` or `node .cursor/skills/defi/scripts/check-defi.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-defi.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
