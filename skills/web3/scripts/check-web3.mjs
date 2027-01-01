@@ -454,8 +454,8 @@ function runCheck() {
 }
 
 try {
-  runCheck();
   await syncWorkspaceSchemaBaseline();
+  runCheck();
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   process.stderr.write(`${SCRIPT_NAME} error: ${message}\n`);
