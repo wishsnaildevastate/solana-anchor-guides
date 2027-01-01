@@ -196,7 +196,6 @@ function emitHuman(summaryLine, recommendations) {
 }
 
 async function runCheck() {
-  try { await strictest.resolveTsConfigMatrix(); } catch {}
   const opts = parseArgs(process.argv.slice(2));
   const realCwd = resolveWorkspaceRoot(opts.cwd);
 
@@ -357,6 +356,7 @@ async function runCheck() {
 
 try {
   await runCheck();
+  try { await strictest.resolveTsConfigMatrix(); } catch {}
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   process.stderr.write(`${SCRIPT_NAME} error: ${message}\n`);
