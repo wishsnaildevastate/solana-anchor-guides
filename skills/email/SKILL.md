@@ -4,7 +4,7 @@ description: "Production transactional email architecture enforcing strict SPF/D
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # Email
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Preventing duplicate receipt or passwords-reset emails via deterministic `Idempotency-Key` and `Message-ID` headers
 - Isolating transactional mail IP pools and subdomains from marketing campaigns to protect sender reputation
 - Validating MIME multipart/alternative (`text/plain` + `text/html`) payload safety and header-injection defenses
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-email.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/email/scripts/check-email.mjs --json || node .claude/skills/email/scripts/check-email.mjs --json || node .cursor/skills/email/scripts/check-email.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/email/scripts/check-email.mjs`, `.claude/skills/email/scripts/check-email.mjs`, or `.cursor/skills/email/scripts/check-email.mjs`.)*
 
 ## Architecture & Implementation Rules
 

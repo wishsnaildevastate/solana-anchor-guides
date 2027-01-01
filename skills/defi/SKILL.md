@@ -4,7 +4,7 @@ description: "Production DeFi smart contract architecture enforcing Checks-Effec
 license: MIT
 metadata:
   category: "Web3 & Blockchain"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # DeFi
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Eliminating reentrancy, first-depositor share inflation, oracle staleness, and non-standard ERC-20 return bugs
 - Writing stateful Foundry invariant and fuzz test suites (`forge test`) verifying solvency and share conservation
 - Hardening slippage bounds, transaction deadlines, custom errors, and immutable role boundaries
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-defi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/defi/scripts/check-defi.mjs --json || node .claude/skills/defi/scripts/check-defi.mjs --json || node .cursor/skills/defi/scripts/check-defi.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/defi/scripts/check-defi.mjs`, `.claude/skills/defi/scripts/check-defi.mjs`, or `.cursor/skills/defi/scripts/check-defi.mjs`.)*
 
 ## Architecture & Implementation Rules
 

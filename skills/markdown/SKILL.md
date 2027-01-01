@@ -4,7 +4,7 @@ description: "Production Markdown parsing and rendering architecture enforcing C
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # Markdown
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Enforcing byte-size ceilings and parser depth budgets to prevent ReDoS or quadratic table backtracking
 - Normalizing CRLF line endings, YAML frontmatter boundaries, and relative asset links in static build pipelines
 - Validating Markdownlint style contracts and broken internal anchor checks inside pull-request CI gates
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-markdown.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/markdown/scripts/check-markdown.mjs --json || node .claude/skills/markdown/scripts/check-markdown.mjs --json || node .cursor/skills/markdown/scripts/check-markdown.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/markdown/scripts/check-markdown.mjs`, `.claude/skills/markdown/scripts/check-markdown.mjs`, or `.cursor/skills/markdown/scripts/check-markdown.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -4,7 +4,7 @@ description: "Production Obsidian vault engineering covering strict Properties Y
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # Obsidian
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Structuring reusable Templater/Core templates with callouts (`> [!abstract]`), wikilinks, and `^block-id` anchors
 - Auditing Obsidian vaults for orphan notes, unresolved wikilinks, duplicate aliases, and inconsistent tag taxonomies
 - Configuring `.obsidian/` ignore policies and portable relative attachment paths for clean Git/Sync collaboration
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-obsidian.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/obsidian/scripts/check-obsidian.mjs --json || node .claude/skills/obsidian/scripts/check-obsidian.mjs --json || node .cursor/skills/obsidian/scripts/check-obsidian.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/obsidian/scripts/check-obsidian.mjs`, `.claude/skills/obsidian/scripts/check-obsidian.mjs`, or `.cursor/skills/obsidian/scripts/check-obsidian.mjs`.)*
 
 ## Architecture & Implementation Rules
 

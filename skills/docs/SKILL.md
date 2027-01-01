@@ -4,7 +4,7 @@ description: "Production technical documentation engineering built on Diataxis s
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # Docs
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Designing versioned API documentation lifecycles with deprecation banners, migration paths, and freshness SLAs
 - Preventing documentation drift by binding reference pages to OpenAPI/JSON Schema/CLI help artifacts
 - Auditing developer onboarding docs for missing environment assumptions, dead endpoints, and ambiguous steps
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-docs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/docs/scripts/check-docs.mjs --json || node .claude/skills/docs/scripts/check-docs.mjs --json || node .cursor/skills/docs/scripts/check-docs.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/docs/scripts/check-docs.mjs`, `.claude/skills/docs/scripts/check-docs.mjs`, or `.cursor/skills/docs/scripts/check-docs.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -4,7 +4,7 @@ description: "Production EVM Web3 client and indexing architecture using viem fa
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.5.5"
+  version: "2.4.0"
 ---
 
 # Web3
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Implementing Sign-In with Ethereum (SIWE / EIP-4361) with server-issued nonces, domain binding, and ERC-1271 support
 - Simulating contract writes (`simulateContract`) and EIP-1559 fee caps prior to prompting wallet signatures
 - Enforcing strict `chainId` verification and EIP-1193 wallet account/network change listeners in dApps
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-web3.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/web3/scripts/check-web3.mjs --json || node .claude/skills/web3/scripts/check-web3.mjs --json || node .cursor/skills/web3/scripts/check-web3.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/web3/scripts/check-web3.mjs`, `.claude/skills/web3/scripts/check-web3.mjs`, or `.cursor/skills/web3/scripts/check-web3.mjs`.)*
 
 ## Architecture & Implementation Rules
 
