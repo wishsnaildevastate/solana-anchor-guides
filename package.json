@@ -1,13 +1,13 @@
 {
-  "name": "@wishsnaildevastate/solana-anchor-guides",
+  "name": "@wishsnaildevastate/solidity-foundry-web3-skills",
   "version": "2.4.1",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (solana, anchor, web3, defi, crypto).",
+  "description": "Production AI coding agent skills and workspace verification rules (solidity, foundry, solana, web3, defi).",
   "scripts": {
-    "check": "node skills/solana/scripts/check-solana.mjs --json",
-    "check:strict": "node skills/solana/scripts/check-solana.mjs --strict",
-    "test": "node skills/solana/scripts/check-solana.mjs --json"
+    "check": "node skills/solidity/scripts/check-solidity.mjs --json",
+    "check:strict": "node skills/solidity/scripts/check-solidity.mjs --strict",
+    "test": "node skills/solidity/scripts/check-solidity.mjs --json"
   }
 }

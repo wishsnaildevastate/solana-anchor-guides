@@ -4,7 +4,7 @@ description: "Production native Solana program engineering covering strict accou
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.1"
+  version: "2.4.4"
 ---
 
 # Solana
@@ -13,13 +13,13 @@ Production native Solana program engineering covering strict account-owner/signe
 
 ## Quick Start & Implementation Workflow
 
-Install this skill and inspect the current workspace baseline:
+Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
 
 ```console
-npx -y skills add wishsnaildevastate/solana-anchor-guides@solana -y && node .agents/skills/solana/scripts/check-solana.mjs --json
+node .agents/skills/solana/scripts/check-solana.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/solana/scripts/check-solana.mjs --json` (or `node .cursor/skills/solana/scripts/check-solana.mjs --json` / `node .claude/skills/solana/scripts/check-solana.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/solana/scripts/check-solana.mjs --json` (or `node .cursor/skills/solana/scripts/check-solana.mjs --json` / `node .claude/skills/solana/scripts/check-solana.mjs --json`, or resolve `scripts/check-solana.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/solana/scripts/check-solana.mjs --strict` to verify all baseline gates pass before finalizing.
 

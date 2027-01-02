@@ -1,8 +1,8 @@
-# Solana Anchor Guides — Agent & Contributor Guide
+# Solidity Foundry Web3 Skills — Agent & Contributor Guide
 
 ## Overview
 
-This repository provides 10 domain-specific Agent Skills (`solana`, `anchor`, `web3`, `defi`, `crypto`, `markdown`, `docs`, `email`, `stripe`, `obsidian`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 8 domain-specific Agent Skills (`solidity`, `foundry`, `solana`, `web3`, `defi`, `crypto`, `security`, `owasp`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
@@ -16,11 +16,11 @@ This repository provides 10 domain-specific Agent Skills (`solana`, `anchor`, `w
 Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
-node .agents/skills/solana/scripts/check-solana.mjs --json
+node .agents/skills/solidity/scripts/check-solidity.mjs --json
 ```
 
 When working directly inside this repository clone, run:
 
 ```console
-node skills/solana/scripts/check-solana.mjs --json
+node skills/solidity/scripts/check-solidity.mjs --json
 ```

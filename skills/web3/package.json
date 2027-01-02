@@ -8,8 +8,5 @@
     "check": "node scripts/check-web3.mjs --json",
     "check:strict": "node scripts/check-web3.mjs --strict",
     "check:schema": "node scripts/check-web3.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
