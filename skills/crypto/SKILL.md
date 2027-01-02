@@ -4,7 +4,7 @@ description: "Production cryptocurrency market-data and execution engineering en
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Crypto

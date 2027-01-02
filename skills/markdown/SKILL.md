@@ -4,7 +4,7 @@ description: "Production Markdown parsing and rendering architecture enforcing C
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Markdown

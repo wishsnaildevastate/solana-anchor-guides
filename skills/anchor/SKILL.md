@@ -4,7 +4,7 @@ description: "Production Solana Anchor program engineering covering canonical PD
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Anchor

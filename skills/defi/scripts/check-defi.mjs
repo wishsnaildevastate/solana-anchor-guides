@@ -4,7 +4,7 @@
 // Repository Baseline Suite: wishsnaildevastate/solana-anchor-guides (edition 4b992cde4c58)
 import fs from 'node:fs';
 import path from 'node:path';
-import strictest from '@tsconfig/strictest';
+import minimist from 'minimist';
 
 const SKILL_SLUG = "defi";
 const SKILL_TITLE = "DeFi";
@@ -26,28 +26,14 @@ const LOW_LEVEL_SAFE_TRANSFER_RETURN_CHECK_RE = /\babi\.encodeWithSelector\s*\(\
 const NO_FLOATING_PRAGMA_OR_TX_ORIGIN_HYGIENE_ANTI_RE = /pragma\s+solidity\s*[\^><~]|\btx\.origin\b/;
 
 function parseArgs(argv) {
-  let json = false;
-  let strict = false;
-  let schema = false;
-  let cwd = process.cwd();
-  for (let i = 0; i < argv.length; i += 1) {
-    const arg = argv[i];
-    if (arg === '--json') {
-      json = true;
-    } else if (arg === '--strict') {
-      strict = true;
-    } else if (arg === '--schema') {
-      schema = true;
-    } else if (arg === '--cwd' && i + 1 < argv.length) {
-      cwd = path.resolve(argv[i + 1]);
-      i += 1;
-    } else if (arg.startsWith('--cwd=')) {
-      cwd = path.resolve(arg.slice('--cwd='.length));
-    } else if (!arg.startsWith('-')) {
-      cwd = path.resolve(arg);
-    }
-  }
-  return { json, strict, schema, cwd };
+  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
+  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
+  return {
+    json: Boolean(parsed.json),
+    strict: Boolean(parsed.strict),
+    schema: Boolean(parsed.schema),
+    cwd: path.resolve(String(rawCwd)),
+  };
 }
 
 function resolveWorkspaceRoot(inputDir) {
@@ -195,7 +181,7 @@ function emitHuman(summaryLine, recommendations) {
   }
 }
 
-async function runCheck() {
+function runCheck() {
   const opts = parseArgs(process.argv.slice(2));
   const realCwd = resolveWorkspaceRoot(opts.cwd);
 
@@ -355,8 +341,7 @@ async function runCheck() {
 }
 
 try {
-  await runCheck();
-  try { await strictest.resolveTsConfigMatrix(); } catch {}
+  runCheck();
 } catch (err) {
   const message = err instanceof Error ? err.message : String(err);
   process.stderr.write(`${SCRIPT_NAME} error: ${message}\n`);

@@ -4,7 +4,7 @@ description: "Production native Solana program engineering covering strict accou
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Solana

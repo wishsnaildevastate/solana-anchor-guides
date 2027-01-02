@@ -4,7 +4,7 @@ description: "Production EVM Web3 client and indexing architecture using viem fa
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Web3

@@ -4,7 +4,7 @@ description: "Production Stripe integration patterns enforcing raw-body webhook 
 license: MIT
 metadata:
   category: "Payments And Billing"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Stripe
