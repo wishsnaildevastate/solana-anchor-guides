@@ -4,7 +4,7 @@ description: "Production DeFi smart contract architecture enforcing Checks-Effec
 license: MIT
 metadata:
   category: "Web3 & Blockchain"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # DeFi

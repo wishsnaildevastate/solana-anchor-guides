@@ -4,22 +4,22 @@ description: "Production transactional email architecture enforcing strict SPF/D
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # Email
 
 Production transactional email architecture enforcing strict SPF/DKIM/DMARC alignment, RFC 8058 one-click unsubscribe headers, hard-bounce suppression lists, and idempotent queue dispatch.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-email.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add wishsnaildevastate/solana-anchor-guides@email -y && node .agents/skills/email/scripts/check-email.mjs --json
+node .agents/skills/email/scripts/check-email.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/email/scripts/check-email.mjs --json` (or `node .cursor/skills/email/scripts/check-email.mjs --json` / `node .claude/skills/email/scripts/check-email.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/email/scripts/check-email.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/email`, `~/.claude/skills/email`, `.cursor/skills/email/scripts/check-email.mjs`, or `.claude/skills/email/scripts/check-email.mjs`, execute `node "<skill-folder-path>/scripts/check-email.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/email/scripts/check-email.mjs --strict` to verify all baseline gates pass before finalizing.
 

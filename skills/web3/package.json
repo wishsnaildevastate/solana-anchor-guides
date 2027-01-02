@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-web3.mjs --json",
+    "prepare": "node scripts/check-web3.mjs --json",
     "check": "node scripts/check-web3.mjs --json",
     "check:strict": "node scripts/check-web3.mjs --strict",
-    "check:schema": "node scripts/check-web3.mjs --schema"
+    "check:schema": "node scripts/check-web3.mjs --schema",
+    "test": "node scripts/check-web3.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

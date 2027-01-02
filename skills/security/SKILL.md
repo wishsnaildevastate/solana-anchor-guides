@@ -4,7 +4,7 @@ description: "Production application security engineering covering constant-time
 license: MIT
 metadata:
   category: "Auth Identity And Security"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Security

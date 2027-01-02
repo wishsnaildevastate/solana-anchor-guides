@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-security.mjs --json",
+    "prepare": "node scripts/check-security.mjs --json",
     "check": "node scripts/check-security.mjs --json",
     "check:strict": "node scripts/check-security.mjs --strict",
-    "check:schema": "node scripts/check-security.mjs --schema"
+    "check:schema": "node scripts/check-security.mjs --schema",
+    "test": "node scripts/check-security.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

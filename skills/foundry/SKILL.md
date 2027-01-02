@@ -4,7 +4,7 @@ description: "Production EVM smart contract engineering kit targeting Solidity `
 license: MIT
 metadata:
   category: "Smart Contracts & EVM Security"
-  version: "2.4.4"
+  version: "2.4.5"
 ---
 
 # Solidity Kit
