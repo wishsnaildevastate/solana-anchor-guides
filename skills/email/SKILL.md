@@ -1,6 +1,6 @@
 ---
 name: email
-description: "Production transactional email architecture enforcing strict SPF/DKIM/DMARC alignment, RFC 8058 one-click unsubscribe headers, hard-bounce suppression lists, and idempotent queue dispatch."
+description: "Production transactional email architecture enforcing strict SPF/DKIM/DMARC alignment, RFC 8058 one-click unsubscribe headers, hard-bounce suppression lists, and idempotent queue dispatch. Includes bundled read-only workspace baseline inspector (`node .agents/skills/email/scripts/check-email.mjs --json`)."
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"
@@ -11,7 +11,7 @@ metadata:
 
 Production transactional email architecture enforcing strict SPF/DKIM/DMARC alignment, RFC 8058 one-click unsubscribe headers, hard-bounce suppression lists, and idempotent queue dispatch.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add wishsnaildevastate/solana-anchor-guides@email -y && node .agents/skills/email/scripts/check-email.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/email/scripts/check-email.mjs`, `.cursor/skills/email/scripts/check-email.mjs`, or `.claude/skills/email/scripts/check-email.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/email/scripts/check-email.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/email/scripts/check-email.mjs --json` (or `node .cursor/skills/email/scripts/check-email.mjs --json` / `node .claude/skills/email/scripts/check-email.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/email/scripts/check-email.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

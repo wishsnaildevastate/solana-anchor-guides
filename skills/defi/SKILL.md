@@ -1,6 +1,6 @@
 ---
 name: defi
-description: "Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard token handling, ERC-4626 inflation guards, and Foundry stateful invariant testing."
+description: "Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard token handling, ERC-4626 inflation guards, and Foundry stateful invariant testing. Includes bundled read-only workspace baseline inspector (`node .agents/skills/defi/scripts/check-defi.mjs --json`)."
 license: MIT
 metadata:
   category: "Web3 & Blockchain"
@@ -11,7 +11,7 @@ metadata:
 
 Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard token handling, ERC-4626 inflation guards, and Foundry stateful invariant testing.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add wishsnaildevastate/solana-anchor-guides@defi -y && node .agents/skills/defi/scripts/check-defi.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/defi/scripts/check-defi.mjs`, `.cursor/skills/defi/scripts/check-defi.mjs`, or `.claude/skills/defi/scripts/check-defi.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/defi/scripts/check-defi.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/defi/scripts/check-defi.mjs --json` (or `node .cursor/skills/defi/scripts/check-defi.mjs --json` / `node .claude/skills/defi/scripts/check-defi.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/defi/scripts/check-defi.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

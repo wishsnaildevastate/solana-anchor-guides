@@ -1,6 +1,6 @@
 ---
 name: stripe
-description: "Production Stripe integration patterns enforcing raw-body webhook signature verification, transactional event-ID deduplication, integer minor-unit accounting, and server-authoritative entitlement reconciliation."
+description: "Production Stripe integration patterns enforcing raw-body webhook signature verification, transactional event-ID deduplication, integer minor-unit accounting, and server-authoritative entitlement reconciliation. Includes bundled read-only workspace baseline inspector (`node .agents/skills/stripe/scripts/check-stripe.mjs --json`)."
 license: MIT
 metadata:
   category: "Payments And Billing"
@@ -11,7 +11,7 @@ metadata:
 
 Production Stripe integration patterns enforcing raw-body webhook signature verification, transactional event-ID deduplication, integer minor-unit accounting, and server-authoritative entitlement reconciliation.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add wishsnaildevastate/solana-anchor-guides@stripe -y && node .agents/skills/stripe/scripts/check-stripe.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/stripe/scripts/check-stripe.mjs`, `.cursor/skills/stripe/scripts/check-stripe.mjs`, or `.claude/skills/stripe/scripts/check-stripe.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/stripe/scripts/check-stripe.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/stripe/scripts/check-stripe.mjs --json` (or `node .cursor/skills/stripe/scripts/check-stripe.mjs --json` / `node .claude/skills/stripe/scripts/check-stripe.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/stripe/scripts/check-stripe.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

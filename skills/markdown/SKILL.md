@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps."
+description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps. Includes bundled read-only workspace baseline inspector (`node .agents/skills/markdown/scripts/check-markdown.mjs --json`)."
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
@@ -11,7 +11,7 @@ metadata:
 
 Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add wishsnaildevastate/solana-anchor-guides@markdown -y && node .agents/skills/markdown/scripts/check-markdown.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/markdown/scripts/check-markdown.mjs`, `.cursor/skills/markdown/scripts/check-markdown.mjs`, or `.claude/skills/markdown/scripts/check-markdown.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/markdown/scripts/check-markdown.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/markdown/scripts/check-markdown.mjs --json` (or `node .cursor/skills/markdown/scripts/check-markdown.mjs --json` / `node .claude/skills/markdown/scripts/check-markdown.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/markdown/scripts/check-markdown.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

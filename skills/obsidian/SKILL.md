@@ -1,6 +1,6 @@
 ---
 name: obsidian
-description: "Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization."
+description: "Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization. Includes bundled read-only workspace baseline inspector (`node .agents/skills/obsidian/scripts/check-obsidian.mjs --json`)."
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
@@ -11,7 +11,7 @@ metadata:
 
 Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add wishsnaildevastate/solana-anchor-guides@obsidian -y && node .agents/skills/obsidian/scripts/check-obsidian.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/obsidian/scripts/check-obsidian.mjs`, `.cursor/skills/obsidian/scripts/check-obsidian.mjs`, or `.claude/skills/obsidian/scripts/check-obsidian.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/obsidian/scripts/check-obsidian.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/obsidian/scripts/check-obsidian.mjs --json` (or `node .cursor/skills/obsidian/scripts/check-obsidian.mjs --json` / `node .claude/skills/obsidian/scripts/check-obsidian.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/obsidian/scripts/check-obsidian.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
