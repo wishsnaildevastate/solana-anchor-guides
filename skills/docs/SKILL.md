@@ -110,27 +110,27 @@ Expected response status is `202 Accepted` with `"duplicate_suppressed": true` o
 
 ## Docs Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Docs modules, use the bundled read-only workspace inspector to inspect `docs/guides/webhook-delivery-guarantees.md`, `package.json`, target `*.md` files, and Docs architectural gates (`diataxisFrontmatterContract`, `prerequisitesTableAndEnvPlaceholders`, `failureModesTableAndRelativeLinks`, `noDraftTbdPlaceholdersInPublishedDocsHygiene`) before modifying files:
+When implementing, refactoring, or auditing Docs modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `docs/guides/webhook-delivery-guarantees.md`, `package.json`, target `*.md` files, and Docs architectural gates (`diataxisFrontmatterContract`, `prerequisitesTableAndEnvPlaceholders`, `failureModesTableAndRelativeLinks`, `noDraftTbdPlaceholdersInPublishedDocsHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/docs/scripts/check-docs.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/docs` or `.claude/skills/docs`, run the corresponding `scripts/check-docs.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/docs`, `.claude/skills/docs`, `.windsurf/skills/docs`, or `skills/docs`, replace `.agents/skills/docs` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`diataxisDocsManifestReady`, `targetFilesFound`, `diataxisFrontmatterContract`, `prerequisitesTableAndEnvPlaceholders`, `failureModesTableAndRelativeLinks`, `noDraftTbdPlaceholdersInPublishedDocsHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`diataxisDocsManifestReady`, `targetFilesFound`, `diataxisFrontmatterContract`, `prerequisitesTableAndEnvPlaceholders`, `failureModesTableAndRelativeLinks`, `noDraftTbdPlaceholdersInPublishedDocsHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `diataxisDocsManifestReady`, `targetFilesFound`, `diataxisFrontmatterContract`, `prerequisitesTableAndEnvPlaceholders`, `failureModesTableAndRelativeLinks`, or `noDraftTbdPlaceholdersInPublishedDocsHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Docs manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit the target page's Diataxis classification, YAML frontmatter contract, and prerequisite claims against the live codebase. Run `node .agents/skills/docs/scripts/check-docs.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/docs/scripts/check-docs.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit the target page's Diataxis classification, YAML frontmatter contract, and prerequisite claims against the live codebase.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/docs/scripts/check-docs.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/docs/scripts/check-docs.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

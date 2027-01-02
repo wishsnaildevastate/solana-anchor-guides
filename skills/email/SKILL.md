@@ -126,27 +126,27 @@ export async function dispatchAlignedEmail(
 
 ## Email Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Email modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Email architectural gates (`crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`) before modifying files:
+When implementing, refactoring, or auditing Email modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Email architectural gates (`crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/email/scripts/check-email.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/email` or `.claude/skills/email`, run the corresponding `scripts/check-email.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/email`, `.claude/skills/email`, `.windsurf/skills/email`, or `skills/email`, replace `.agents/skills/email` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`transactionalEmailTsConfigReady`, `targetFilesFound`, `crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`transactionalEmailTsConfigReady`, `targetFilesFound`, `crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, `noUncheckedSmtpSubjectNewlineHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `transactionalEmailTsConfigReady`, `targetFilesFound`, `crlfHeaderInjectionAndDkimAlignment`, `suppressionListCheckAndDeterministicMessageId`, `rfc8058OneClickListUnsubscribe`, or `noUncheckedSmtpSubjectNewlineHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Email manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect DNS SPF/DKIM/DMARC alignment records, suppression tables, and outbound relay retry policies before modifying mailer code. Run `node .agents/skills/email/scripts/check-email.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/email/scripts/check-email.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect DNS SPF/DKIM/DMARC alignment records, suppression tables, and outbound relay retry policies before modifying mailer code.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/email/scripts/check-email.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/email/scripts/check-email.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

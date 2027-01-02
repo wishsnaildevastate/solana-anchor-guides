@@ -124,27 +124,27 @@ export async function indexConfirmedTransfers(
 
 ## Web3 Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Web3 modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.tsx` files, and Web3 architectural gates (`viemFallbackMultiRpcTransport`, `confirmationDepthAndMaxBlockSpanBigInt`, `parentHashReorgContinuityCheck`, `noNumberCastOnWeiValuesInWeb3Hygiene`) before modifying files:
+When implementing, refactoring, or auditing Web3 modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.tsx` files, and Web3 architectural gates (`viemFallbackMultiRpcTransport`, `confirmationDepthAndMaxBlockSpanBigInt`, `parentHashReorgContinuityCheck`, `noNumberCastOnWeiValuesInWeb3Hygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/web3/scripts/check-web3.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/web3` or `.claude/skills/web3`, run the corresponding `scripts/check-web3.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/web3`, `.claude/skills/web3`, `.windsurf/skills/web3`, or `skills/web3`, replace `.agents/skills/web3` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`viemWeb3PackageReady`, `targetFilesFound`, `viemFallbackMultiRpcTransport`, `confirmationDepthAndMaxBlockSpanBigInt`, `parentHashReorgContinuityCheck`, `noNumberCastOnWeiValuesInWeb3Hygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`viemWeb3PackageReady`, `targetFilesFound`, `viemFallbackMultiRpcTransport`, `confirmationDepthAndMaxBlockSpanBigInt`, `parentHashReorgContinuityCheck`, `noNumberCastOnWeiValuesInWeb3Hygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `viemWeb3PackageReady`, `targetFilesFound`, `viemFallbackMultiRpcTransport`, `confirmationDepthAndMaxBlockSpanBigInt`, `parentHashReorgContinuityCheck`, or `noNumberCastOnWeiValuesInWeb3Hygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Web3 manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect RPC transport failover configuration, block-cursor persistence, `bigint` unit boundaries, and wallet signature flows. Run `node .agents/skills/web3/scripts/check-web3.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/web3/scripts/check-web3.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect RPC transport failover configuration, block-cursor persistence, `bigint` unit boundaries, and wallet signature flows.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/web3/scripts/check-web3.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/web3/scripts/check-web3.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

@@ -182,27 +182,27 @@ contract TreasuryVault {
 
 ## DeFi Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing DeFi modules, use the bundled read-only workspace inspector to inspect `foundry.toml`, `remappings.txt`, `hardhat.config.ts`, target `*.sol` files, and DeFi architectural gates (`pinnedSolidityPragmaAndVirtualShares`, `ceiReentrancyAndSlippageGuards`, `lowLevelSafeTransferReturnCheck`, `noFloatingPragmaOrTxOriginHygiene`) before modifying files:
+When implementing, refactoring, or auditing DeFi modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `foundry.toml`, `remappings.txt`, `hardhat.config.ts`, target `*.sol` files, and DeFi architectural gates (`pinnedSolidityPragmaAndVirtualShares`, `ceiReentrancyAndSlippageGuards`, `lowLevelSafeTransferReturnCheck`, `noFloatingPragmaOrTxOriginHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/defi/scripts/check-defi.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/defi` or `.claude/skills/defi`, run the corresponding `scripts/check-defi.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/defi`, `.claude/skills/defi`, `.windsurf/skills/defi`, or `skills/defi`, replace `.agents/skills/defi` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`foundryDeFiConfigReady`, `targetFilesFound`, `pinnedSolidityPragmaAndVirtualShares`, `ceiReentrancyAndSlippageGuards`, `lowLevelSafeTransferReturnCheck`, `noFloatingPragmaOrTxOriginHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`foundryDeFiConfigReady`, `targetFilesFound`, `pinnedSolidityPragmaAndVirtualShares`, `ceiReentrancyAndSlippageGuards`, `lowLevelSafeTransferReturnCheck`, `noFloatingPragmaOrTxOriginHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `foundryDeFiConfigReady`, `targetFilesFound`, `pinnedSolidityPragmaAndVirtualShares`, `ceiReentrancyAndSlippageGuards`, `lowLevelSafeTransferReturnCheck`, or `noFloatingPragmaOrTxOriginHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved DeFi manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `foundry.toml`, exact Solidity compiler pragmas, ERC-20 interaction sites, and invariant handlers before editing. Run `node .agents/skills/defi/scripts/check-defi.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/defi/scripts/check-defi.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `foundry.toml`, exact Solidity compiler pragmas, ERC-20 interaction sites, and invariant handlers before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/defi/scripts/check-defi.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/defi/scripts/check-defi.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

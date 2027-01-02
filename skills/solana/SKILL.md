@@ -126,27 +126,27 @@ pub fn process_withdraw(
 
 ## Solana Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Solana modules, use the bundled read-only workspace inspector to inspect `Anchor.toml`, `Cargo.toml`, `Cargo.lock`, target `*.rs` files, and Solana architectural gates (`signerAndOwnerValidation`, `canonicalPdaSeedDerivation`, `checkedMathAndToken2022Cpi`, `noUncheckedSplTransferOrUnsafeHygiene`) before modifying files:
+When implementing, refactoring, or auditing Solana modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `Anchor.toml`, `Cargo.toml`, `Cargo.lock`, target `*.rs` files, and Solana architectural gates (`signerAndOwnerValidation`, `canonicalPdaSeedDerivation`, `checkedMathAndToken2022Cpi`, `noUncheckedSplTransferOrUnsafeHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/solana/scripts/check-solana.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/solana` or `.claude/skills/solana`, run the corresponding `scripts/check-solana.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/solana`, `.claude/skills/solana`, `.windsurf/skills/solana`, or `skills/solana`, replace `.agents/skills/solana` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`solanaCargoAndAnchorManifestReady`, `targetFilesFound`, `signerAndOwnerValidation`, `canonicalPdaSeedDerivation`, `checkedMathAndToken2022Cpi`, `noUncheckedSplTransferOrUnsafeHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`solanaCargoAndAnchorManifestReady`, `targetFilesFound`, `signerAndOwnerValidation`, `canonicalPdaSeedDerivation`, `checkedMathAndToken2022Cpi`, `noUncheckedSplTransferOrUnsafeHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `solanaCargoAndAnchorManifestReady`, `targetFilesFound`, `signerAndOwnerValidation`, `canonicalPdaSeedDerivation`, `checkedMathAndToken2022Cpi`, or `noUncheckedSplTransferOrUnsafeHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Solana manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect on-chain account layouts, PDA seed derivations, signer/owner assertions, and CPI target program checks. Run `node .agents/skills/solana/scripts/check-solana.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/solana/scripts/check-solana.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect on-chain account layouts, PDA seed derivations, signer/owner assertions, and CPI target program checks.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/solana/scripts/check-solana.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/solana/scripts/check-solana.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
