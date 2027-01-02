@@ -1,6 +1,6 @@
 ---
 name: solana
-description: "Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump derivation, checked u64 lamport arithmetic, SPL Token2022 CPIs, and compute-unit discipline (run `node .agents/skills/solana/scripts/check-solana.mjs --json` first to inspect workspace baseline)"
+description: "Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump derivation, checked u64 lamport arithmetic, SPL Token2022 CPIs, and compute-unit discipline."
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
@@ -11,15 +11,19 @@ metadata:
 
 Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump derivation, checked u64 lamport arithmetic, SPL Token2022 CPIs, and compute-unit discipline.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-solana.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add wishsnaildevastate/solana-anchor-guides@solana -y && node .agents/skills/solana/scripts/check-solana.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/solana/scripts/check-solana.mjs`, `.cursor/skills/solana/scripts/check-solana.mjs`, or `.claude/skills/solana/scripts/check-solana.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/solana/scripts/check-solana.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/solana/scripts/check-solana.mjs --json` or `node .cursor/skills/solana/scripts/check-solana.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-solana.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

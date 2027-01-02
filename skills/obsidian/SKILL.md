@@ -1,6 +1,6 @@
 ---
 name: obsidian
-description: "Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization (run `node .agents/skills/obsidian/scripts/check-obsidian.mjs --json` first to inspect workspace baseline)"
+description: "Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization."
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
@@ -11,15 +11,19 @@ metadata:
 
 Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-obsidian.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add wishsnaildevastate/solana-anchor-guides@obsidian -y && node .agents/skills/obsidian/scripts/check-obsidian.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/obsidian/scripts/check-obsidian.mjs`, `.cursor/skills/obsidian/scripts/check-obsidian.mjs`, or `.claude/skills/obsidian/scripts/check-obsidian.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/obsidian/scripts/check-obsidian.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/obsidian/scripts/check-obsidian.mjs --json` or `node .cursor/skills/obsidian/scripts/check-obsidian.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-obsidian.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

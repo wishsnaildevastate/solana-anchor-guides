@@ -1,6 +1,6 @@
 ---
 name: crypto
-description: "Production cryptocurrency market-data and execution engineering enforcing fixed-point Decimal accounting, L2 orderbook slippage bounds, stale-quote circuit breakers, and recvWindow-guarded HMAC-SHA256 API signing (run `node .agents/skills/crypto/scripts/check-crypto.mjs --json` first to inspect workspace baseline)"
+description: "Production cryptocurrency market-data and execution engineering enforcing fixed-point Decimal accounting, L2 orderbook slippage bounds, stale-quote circuit breakers, and recvWindow-guarded HMAC-SHA256 API signing."
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
@@ -11,15 +11,19 @@ metadata:
 
 Production cryptocurrency market-data and execution engineering enforcing fixed-point Decimal accounting, L2 orderbook slippage bounds, stale-quote circuit breakers, and recvWindow-guarded HMAC-SHA256 API signing.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-crypto.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add wishsnaildevastate/solana-anchor-guides@crypto -y && node .agents/skills/crypto/scripts/check-crypto.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/crypto/scripts/check-crypto.mjs`, `.cursor/skills/crypto/scripts/check-crypto.mjs`, or `.claude/skills/crypto/scripts/check-crypto.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/crypto/scripts/check-crypto.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/crypto/scripts/check-crypto.mjs --json` or `node .cursor/skills/crypto/scripts/check-crypto.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-crypto.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

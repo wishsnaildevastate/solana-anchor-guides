@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps (run `node .agents/skills/markdown/scripts/check-markdown.mjs --json` first to inspect workspace baseline)"
+description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps."
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"
@@ -11,15 +11,19 @@ metadata:
 
 Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-markdown.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add wishsnaildevastate/solana-anchor-guides@markdown -y && node .agents/skills/markdown/scripts/check-markdown.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/markdown/scripts/check-markdown.mjs`, `.cursor/skills/markdown/scripts/check-markdown.mjs`, or `.claude/skills/markdown/scripts/check-markdown.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/markdown/scripts/check-markdown.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/markdown/scripts/check-markdown.mjs --json` or `node .cursor/skills/markdown/scripts/check-markdown.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-markdown.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

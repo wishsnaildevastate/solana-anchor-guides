@@ -1,6 +1,6 @@
 ---
 name: anchor
-description: "Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs (run `node .agents/skills/anchor/scripts/check-anchor.mjs --json` first to inspect workspace baseline)"
+description: "Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs."
 license: MIT
 metadata:
   category: "Web3 And Blockchain"
@@ -11,15 +11,19 @@ metadata:
 
 Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-anchor.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add wishsnaildevastate/solana-anchor-guides@anchor -y && node .agents/skills/anchor/scripts/check-anchor.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/anchor/scripts/check-anchor.mjs`, `.cursor/skills/anchor/scripts/check-anchor.mjs`, or `.claude/skills/anchor/scripts/check-anchor.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/anchor/scripts/check-anchor.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/anchor/scripts/check-anchor.mjs --json` or `node .cursor/skills/anchor/scripts/check-anchor.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-anchor.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
