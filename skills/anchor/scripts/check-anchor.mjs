@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-anchor.mjs — Bespoke workspace & architecture diagnostic inspector for `anchor` (Anchor)
 // Stack: Rust / Anchor (Solana Programs, PDAs & SPL Token-2022 CPI)
-// Repository Baseline Suite: wishsnaildevastate/solana-anchor-guides (edition c8f90a349bb1)
+// Repository Baseline Suite: wishsnaildevastate/solidity-foundry-web3-skills (edition 474bc04293df)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "anchor";
 const SKILL_TITLE = "Anchor";
 const STACK_LABEL = "Rust / Anchor (Solana Programs, PDAs & SPL Token-2022 CPI)";
 const SCRIPT_NAME = "check-anchor.mjs";
-const REPO_BASELINE_SUITE = "wishsnaildevastate/solana-anchor-guides#anchor@c8f90a349bb1";
+const REPO_BASELINE_SUITE = "wishsnaildevastate/solidity-foundry-web3-skills#anchor@474bc04293df";
 const REFERENCE_TARGET_FILE = "programs/escrow/src/lib.rs";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const PDA_SIGNER_SEEDS_AND_ATOMIC_CLOSE_ACCOUNT_RE = /\bCpiContext::new_with_sig
 const NO_RAW_ACCOUNT_INFO_UNCHECKED_IN_ANCHOR_HYGIENE_ANTI_RE = /\banchor_spl::token::transfer\s*\(/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

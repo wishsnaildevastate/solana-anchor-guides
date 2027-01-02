@@ -8,8 +8,5 @@
     "check": "node scripts/check-solana.mjs --json",
     "check:strict": "node scripts/check-solana.mjs --strict",
     "check:schema": "node scripts/check-solana.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }

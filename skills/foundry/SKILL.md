@@ -11,15 +11,15 @@ metadata:
 
 Production EVM smart contract engineering kit targeting Solidity `0.8.28` with `SafeERC20`, EIP-1153 `ReentrancyGuardTransient`, `Ownable2Step`, strict Checks-Effects-Interactions, and custom errors.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-foundry.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/foundry/scripts/check-foundry.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/foundry/scripts/check-foundry.mjs --json` (or `node .cursor/skills/foundry/scripts/check-foundry.mjs --json` / `node .claude/skills/foundry/scripts/check-foundry.mjs --json`, or resolve `scripts/check-foundry.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/foundry/scripts/check-foundry.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/foundry`, `~/.claude/skills/foundry`, `.cursor/skills/foundry/scripts/check-foundry.mjs`, or `.claude/skills/foundry/scripts/check-foundry.mjs`, execute `node "<skill-folder-path>/scripts/check-foundry.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/foundry/scripts/check-foundry.mjs --strict` to verify all baseline gates pass before finalizing.
 

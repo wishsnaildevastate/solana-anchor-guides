@@ -11,15 +11,15 @@ metadata:
 
 Production application security kit implementing DNS-resolved SSRF egress filtering (`is_global`), constant-time `hmac.compare_digest` webhook verification, and bounded timestamp replay windows.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-owasp.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/owasp/scripts/check-owasp.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/owasp/scripts/check-owasp.mjs --json` (or `node .cursor/skills/owasp/scripts/check-owasp.mjs --json` / `node .claude/skills/owasp/scripts/check-owasp.mjs --json`, or resolve `scripts/check-owasp.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/owasp/scripts/check-owasp.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/owasp`, `~/.claude/skills/owasp`, `.cursor/skills/owasp/scripts/check-owasp.mjs`, or `.claude/skills/owasp/scripts/check-owasp.mjs`, execute `node "<skill-folder-path>/scripts/check-owasp.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/owasp/scripts/check-owasp.mjs --strict` to verify all baseline gates pass before finalizing.
 

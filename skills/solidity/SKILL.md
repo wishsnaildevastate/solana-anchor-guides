@@ -11,15 +11,15 @@ metadata:
 
 Production Solidity 0.8.28 smart-contract engineering enforcing Checks-Effects-Interactions, EIP-712 chain-bound signatures with monotonic nonces, pull-over-push ETH payouts, and Foundry fuzz/invariant verification.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-solidity.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
 node .agents/skills/solidity/scripts/check-solidity.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/solidity/scripts/check-solidity.mjs --json` (or `node .cursor/skills/solidity/scripts/check-solidity.mjs --json` / `node .claude/skills/solidity/scripts/check-solidity.mjs --json`, or resolve `scripts/check-solidity.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/solidity/scripts/check-solidity.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/solidity`, `~/.claude/skills/solidity`, `.cursor/skills/solidity/scripts/check-solidity.mjs`, or `.claude/skills/solidity/scripts/check-solidity.mjs`, execute `node "<skill-folder-path>/scripts/check-solidity.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/solidity/scripts/check-solidity.mjs --strict` to verify all baseline gates pass before finalizing.
 

@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (solidity, foundry, solana, web3, defi).",
+  "description": "Production AI coding agent skills and workspace verification rules (solana, anchor, web3, solidity, foundry).",
   "scripts": {
-    "check": "node skills/solidity/scripts/check-solidity.mjs --json",
-    "check:strict": "node skills/solidity/scripts/check-solidity.mjs --strict",
-    "test": "node skills/solidity/scripts/check-solidity.mjs --json"
+    "check": "node skills/solana/scripts/check-solana.mjs --json",
+    "check:strict": "node skills/solana/scripts/check-solana.mjs --strict",
+    "test": "node skills/solana/scripts/check-solana.mjs --json"
   }
 }
