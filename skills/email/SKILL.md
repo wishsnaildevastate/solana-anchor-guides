@@ -32,7 +32,7 @@ Apply this skill when working on tasks involving:
 - Designing transactional email dispatchers with strict SPF, DKIM signing, and DMARC domain alignment
 - Implementing hard-bounce and spam-complaint suppression lists before sending outbound notifications
 - Adding RFC 8058 `List-Unsubscribe` and `List-Unsubscribe-Post` one-click opt-out headers for bulk mailers
-- Preventing duplicate receipt or passwords-reset emails via deterministic `Idempotency-Key` and `Message-ID` headers
+- Preventing duplicate receipt or password-reset emails via deterministic `Idempotency-Key` and `Message-ID` headers
 - Isolating transactional mail IP pools and subdomains from marketing campaigns to protect sender reputation
 - Validating MIME multipart/alternative (`text/plain` + `text/html`) payload safety and header-injection defenses
 
@@ -92,9 +92,9 @@ export async function dispatchAlignedEmail(
   if (CRLF_RE.test(req.subject) || CRLF_RE.test(req.recipientAddress)) {
     throw new Error('Header injection characters rejected');
   }
-  const fromAddress = runtimeEnv.MAIL_FROM_ADDRESS ?? '', dkimDomain = (runtimeEnv.MAIL_DKIM_DOMAIN ?? '').toLowerCase();
-  const apiUrl = runtimeEnv.MAIL_PROVIDER_URL ?? '', apiKeys = runtimeEnv.MAIL_PROVIDER_API_KEY ?? '';
-  if (!fromAddress || !dkimDomain || !apiUrl || !apiKeys) throw new Error('Missing required MAIL_* environment variables');
+  const fromAddress = process.env.MAIL_FROM_ADDRESS ?? '', dkimDomain = (process.env.MAIL_DKIM_DOMAIN ?? '').toLowerCase();
+  const apiUrl = process.env.MAIL_PROVIDER_URL ?? '', apiKey = process.env.MAIL_PROVIDER_API_KEY ?? '';
+  if (!fromAddress || !dkimDomain || !apiUrl || !apiKey) throw new Error('Missing required MAIL_* environment variables');
 
   const fromDomain = extractDomain(fromAddress);
   if (fromDomain !== dkimDomain && !fromDomain.endsWith(`.${dkimDomain}`)) {
@@ -108,15 +108,15 @@ export async function dispatchAlignedEmail(
   }
   const headers: Record<string, string> = { 'Message-ID': messageId };
   if (req.stream === 'product-updates') {
-    const unsubBase = runtimeEnv.UNSUBSCRIBE_BASE_URL;
+    const unsubBase = process.env.UNSUBSCRIBE_BASE_URL;
     if (!unsubBase) throw new Error('Missing UNSUBSCRIBE_BASE_URL for product-updates stream');
-    headers['List-Unsubscribe'] = `<${unsubBase}?tokens=${idempotencyKey}>`;
+    headers['List-Unsubscribe'] = `<${unsubBase}?token=${idempotencyKey}>`;
     headers['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click';
   }
   const res = await fetch(apiUrl, {
     method: 'POST',
     signal: AbortSignal.timeout(8_000),
-    headers: { Authorization: `Bearer ${apiKeys}`, 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
     body: JSON.stringify({ from: fromAddress, to: req.recipientAddress, subject: req.subject, text: req.textBody, html: req.htmlBody, headers }),
   });
   if (!res.ok) throw new Error(`Mail relay rejected request with HTTP ${res.status}`);

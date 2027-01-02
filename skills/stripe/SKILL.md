@@ -39,7 +39,7 @@ Apply this skill when working on tasks involving:
 ## Architecture & Implementation Rules
 
 ### 1. Raw-Body Signature Verification & Transactional Idempotency
-- Pass the exact raw UTF-8 `Buffer` request body alongside `stripe-signature` and `runtimeEnv.STRIPE_WEBHOOK_SECRET` into `stripe.webhooks.constructEvent`; never re-serialize parsed JSON before verifying HMAC signatures.
+- Pass the exact raw UTF-8 `Buffer` request body alongside `stripe-signature` and `process.env.STRIPE_WEBHOOK_SECRET` into `stripe.webhooks.constructEvent`; never re-serialize parsed JSON before verifying HMAC signatures.
 - Record every handled Stripe `event.id` in a unique-indexed `processed_stripe_events` table inside the exact same database transaction that mutates entitlements, returning HTTP `200` on duplicate redeliveries.
 - Never grant paid entitlements from client-side Checkout `success_url` redirects alone; treat verified `checkout.session.completed` and `invoice.paid` webhooks (or server-side `checkout.sessions.retrieve`) as the sole source of truth.
 - Attach deterministic `idempotencyKey` values (UUIDv5 or SHA-256 of `(operation, orderId, attemptRevision)`) to every mutating Stripe API call (`paymentIntents.create`, `subscriptions.create`, `refunds.create`).
@@ -48,7 +48,7 @@ Apply this skill when working on tasks involving:
 - Store and compute all monetary figures strictly in integer minor units (e.g., USD cents, JPY yen) paired with lowercase ISO-4217 currency codes; never convert Stripe amounts through IEEE-754 floats.
 - Reference server-owned Stripe `Price` IDs from an allowlisted catalog rather than accepting arbitrary `unit_amount` values or coupon codes directly from browser request bodies.
 - Model all Stripe subscription states (`incomplete`, `trialing`, `active`, `past_due`, `canceled`, `unpaid`) explicitly and map `customer.subscription.deleted` plus `invoice.payment_failed` to deterministic access-control policies.
-- Isolate restricted API keys (`rk_...` stored solely in secrets managers / env vars) by service role so billing read jobs cannot issue refunds or modify customer payment methods.
+- Isolate restricted API keys (`rk_...` stored solely in secret managers / env vars) by service role so billing read jobs cannot issue refunds or modify customer payment methods.
 
 ### 3. Reference Pattern (`src/payments/stripeWebhookHandler.ts`)
 
@@ -70,15 +70,15 @@ const resolveObjectId = (ref: string | { readonly id: string } | null | undefine
   typeof ref === 'string' ? ref : ref?.id ?? null;
 
 export function createStripeClient(): Stripe {
-  const apiKeys = runtimeEnv.STRIPE_SECRET_KEY;
-  if (!apiKeys) throw new Error('Missing STRIPE_SECRET_KEY environment variable');
-  return new Stripe(apiKeys, { apiVersion: PINNED_STRIPE_API_VERSION, maxNetworkRetries: 2, timeout: 10_000 });
+  const apiKey = process.env.STRIPE_SECRET_KEY;
+  if (!apiKey) throw new Error('Missing STRIPE_SECRET_KEY environment variable');
+  return new Stripe(apiKey, { apiVersion: PINNED_STRIPE_API_VERSION, maxNetworkRetries: 2, timeout: 10_000 });
 }
 
 export async function handleStripeWebhook(
   rawBody: Buffer, signatureHeader: string | undefined, stripe: Stripe, db: LedgerDatabase,
 ): Promise<{ readonly status: number; readonly body: string }> {
-  const webhookSecret = runtimeEnv.STRIPE_WEBHOOK_SECRET;
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!webhookSecret) throw new Error('Missing STRIPE_WEBHOOK_SECRET environment variable');
   if (!signatureHeader) return { status: 400, body: 'Missing stripe-signature header' };
 

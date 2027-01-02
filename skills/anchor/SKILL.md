@@ -31,20 +31,20 @@ Apply this skill when working on tasks involving:
 
 - Building Solana smart contracts with Anchor (`anchor_lang` and `anchor_spl::token_interface`)
 - Hardening Anchor instructions against missing signer, owner, PDA bump, and account-substitution exploits
-- Implementing tokens / tokens-2022 escrow vaults using `transfer_checked` and canonical PDA signer seeds
+- Implementing Token / Token-2022 escrow vaults using `transfer_checked` and canonical PDA signer seeds
 - Auditing account space (`InitSpace`), integer overflow checks, and rent reclamation via `close = ...`
 
 ## Architecture & Implementation Rules
 
 ### 1. Canonical PDA Derivation, Account Constraints & Type Safety
 - Derive every Program Derived Address with domain-separated `seeds = [...]` and canonical `bump`, persisting the bump in account state (`EscrowState.bump`) so subsequent instructions validate `bump = escrow.bump` without re-deriving.
-- Bind every relational invariant declaratively inside `#[derive(Accounts)]` via `has_one`, `constraint = ... @ ErrorCode`, `tokens::mint`, and `tokens::authority`; never accept untrusted `AccountInfo` without explicit owner and discriminator checks.
+- Bind every relational invariant declaratively inside `#[derive(Accounts)]` via `has_one`, `constraint = ... @ ErrorCode`, `token::mint`, and `token::authority`; never accept untrusted `AccountInfo` without explicit owner and discriminator checks.
 - Compute exact account byte sizes with `#[derive(InitSpace)]` plus the 8-byte Anchor discriminator (`8 + EscrowState::INIT_SPACE`) so rent-exemption allocations never truncate or over-allocate.
 
 ### 2. Checked Arithmetic, CPI Hygiene & Atomic Rent Closure
 - Use `checked_add`, `checked_sub`, `checked_mul`, and `checked_div` with explicit `#[error_code]` variants for every balance or fee calculation, and enable `overflow-checks = true` in Cargo release profiles.
 - Invoke SPL transfers exclusively via `transfer_checked` passing `mint.decimals` so client-supplied decimal mismatches fail on-chain before moving lamports or tokens.
-- Close emptied vault tokens accounts via `close_account` CPI and close Anchor state accounts with `close = maker` so rent lamports return atomically and discriminators are zeroed against revival attacks.
+- Close emptied vault token accounts via `close_account` CPI and close Anchor state accounts with `close = maker` so rent lamports return atomically and discriminators are zeroed against revival attacks.
 
 ### 3. Reference Pattern (`programs/escrow/src/lib.rs`)
 
@@ -93,10 +93,10 @@ pub mod escrow {
 pub struct InitializeEscrow<'info> {
     #[account(mut)] pub maker: Signer<'info>,
     pub mint: InterfaceAccount<'info, Mint>,
-    #[account(mut, tokens::mint = mint, tokens::authority = maker)] pub maker_ata: InterfaceAccount<'info, TokenAccount>,
+    #[account(mut, token::mint = mint, token::authority = maker)] pub maker_ata: InterfaceAccount<'info, TokenAccount>,
     #[account(init, payer = maker, space = 8 + EscrowState::INIT_SPACE, seeds = [b"escrow", maker.key().as_ref(), &seed.to_le_bytes()], bump)]
     pub escrow_state: Account<'info, EscrowState>,
-    #[account(init, payer = maker, tokens::mint = mint, tokens::authority = escrow_state)]
+    #[account(init, payer = maker, token::mint = mint, token::authority = escrow_state)]
     pub vault: InterfaceAccount<'info, TokenAccount>,
     pub token_program: Interface<'info, TokenInterface>,
     pub system_program: Program<'info, System>,
@@ -106,10 +106,10 @@ pub struct InitializeEscrow<'info> {
 pub struct CancelEscrow<'info> {
     #[account(mut)] pub maker: Signer<'info>,
     pub mint: InterfaceAccount<'info, Mint>,
-    #[account(mut, tokens::mint = mint, tokens::authority = maker)] pub maker_ata: InterfaceAccount<'info, TokenAccount>,
+    #[account(mut, token::mint = mint, token::authority = maker)] pub maker_ata: InterfaceAccount<'info, TokenAccount>,
     #[account(mut, close = maker, has_one = maker, has_one = mint, seeds = [b"escrow", maker.key().as_ref(), &escrow_state.seed.to_le_bytes()], bump = escrow_state.bump)]
     pub escrow_state: Account<'info, EscrowState>,
-    #[account(mut, tokens::mint = mint, tokens::authority = escrow_state)] pub vault: InterfaceAccount<'info, TokenAccount>,
+    #[account(mut, token::mint = mint, token::authority = escrow_state)] pub vault: InterfaceAccount<'info, TokenAccount>,
     pub token_program: Interface<'info, TokenInterface>,
 }
 
@@ -140,7 +140,7 @@ node .agents/skills/anchor/scripts/check-anchor.mjs --json
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/anchor/scripts/check-anchor.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Anchor account structs, PDA seed derivation, SPL tokens interface constraints, and `Cargo.toml` release overflow settings before editing program instructions.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/anchor/scripts/check-anchor.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect Anchor account structs, PDA seed derivation, SPL token interface constraints, and `Cargo.toml` release overflow settings before editing program instructions.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/anchor/scripts/check-anchor.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.

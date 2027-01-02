@@ -34,7 +34,7 @@ Apply this skill when working on tasks involving:
 - Enforcing stale-market-data circuit breakers and bid/ask spread sanity gates prior to automated order routing
 - Quantizing order quantities and limit prices strictly to exchange `stepSize` and `tickSize` filters with `ROUND_DOWN`
 - Auditing crypto portfolio PnL, fee deduction, and funding-rate ledgers to remove IEEE-754 floating-point drift
-- Hardening exchange API key scoping (trade-only permissions, IP allowlists, zero withdrawal rights, secrets rotation)
+- Hardening exchange API key scoping (trade-only permissions, IP allowlists, zero withdrawal rights, secret rotation)
 
 ## Architecture & Implementation Rules
 
@@ -45,8 +45,8 @@ Apply this skill when working on tasks involving:
 - Verify basic orderbook invariants (`best_bid < best_ask`, positive prices and sizes, monotonic level ordering) on every WebSocket delta update, triggering a clean REST snapshot resync on sequence gaps.
 
 ### 2. Authenticated Exchange Signing, Clock Hygiene & Key Isolation
-- Sign authenticated exchange REST payloads using canonical URL-encoded query strings + `timestamp` (UTC ms) + tight `recvWindow` (`<= 5000 ms`) hashed via `hmac.new(secrets, payload, hashlib.sha256).hexdigest()`.
-- Load exchange API keys and secrets solely from environment/secrets managers, scoped strictly to read-only or spot/perp trade roles with withdrawal permissions permanently disabled.
+- Sign authenticated exchange REST payloads using canonical URL-encoded query strings + `timestamp` (UTC ms) + tight `recvWindow` (`<= 5000 ms`) hashed via `hmac.new(secret, payload, hashlib.sha256).hexdigest()`.
+- Load exchange API keys and secrets solely from environment/secret managers, scoped strictly to read-only or spot/perp trade roles with withdrawal permissions permanently disabled.
 - Synchronize trading host clocks continuously via NTP/chrony and monitor exchange `/time` offset so clock skew never triggers `recvWindow` rejections or stale signature replay windows.
 - Assign deterministic client order IDs (`newClientOrderId`) on every order placement so timeout recovery queries order status idempotently before deciding whether to cancel or retry.
 
@@ -114,12 +114,12 @@ def evaluate_buy_slippage(
 
 def sign_exchange_query(params: Mapping[str, str], *, recv_window_ms: int = 5000, now_ms: int | None = None) -> str:
     """Attach UTC ms timestamp + recvWindow and sign canonical query via HMAC-SHA256."""
-    secrets = env_mapping.get("EXCHANGE_API_SECRET", "")
-    if not secrets or not (500 <= recv_window_ms <= 10_000):
+    secret = os.environ.get("EXCHANGE_API_SECRET", "")
+    if not secret or not (500 <= recv_window_ms <= 10_000):
         raise RuntimeError("Missing EXCHANGE_API_SECRET or invalid recv_window_ms")
     signed = {**params, "recvWindow": str(recv_window_ms), "timestamp": str(int(time.time() * 1000) if now_ms is None else now_ms)}
     query = urlencode(sorted(signed.items()))
-    return f"{query}&signature={hmac.new(secrets.encode('utf-8'), query.encode('utf-8'), hashlib.sha256).hexdigest()}"
+    return f"{query}&signature={hmac.new(secret.encode('utf-8'), query.encode('utf-8'), hashlib.sha256).hexdigest()}"
 ```
 
 ## Crypto Workspace & Architecture Baseline Check (Baseline CLI)

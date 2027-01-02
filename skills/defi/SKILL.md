@@ -9,7 +9,7 @@ metadata:
 
 # DeFi
 
-Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard tokens handling, ERC-4626 inflation guards, and Foundry stateful invariant testing.
+Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard token handling, ERC-4626 inflation guards, and Foundry stateful invariant testing.
 
 ## Quick Start
 
@@ -153,9 +153,9 @@ contract TreasuryVault {
         _safeTransfer(ASSET, receiver, assets);
     }
 
-    function _safeTransfer(IERC20Minimal tokens, address to, uint256 value) private {
-        if (address(tokens).code.length == 0) revert InvalidToken();
-        (bool ok, bytes memory ret) = address(tokens).call(
+    function _safeTransfer(IERC20Minimal token, address to, uint256 value) private {
+        if (address(token).code.length == 0) revert InvalidToken();
+        (bool ok, bytes memory ret) = address(token).call(
             abi.encodeWithSelector(IERC20Minimal.transfer.selector, to, value)
         );
         if (!ok || (ret.length != 0 && !abi.decode(ret, (bool)))) {
@@ -164,13 +164,13 @@ contract TreasuryVault {
     }
 
     function _safeTransferFrom(
-        IERC20Minimal tokens,
+        IERC20Minimal token,
         address from,
         address to,
         uint256 value
     ) private {
-        if (address(tokens).code.length == 0) revert InvalidToken();
-        (bool ok, bytes memory ret) = address(tokens).call(
+        if (address(token).code.length == 0) revert InvalidToken();
+        (bool ok, bytes memory ret) = address(token).call(
             abi.encodeWithSelector(IERC20Minimal.transferFrom.selector, from, to, value)
         );
         if (!ok || (ret.length != 0 && !abi.decode(ret, (bool)))) {

@@ -72,7 +72,7 @@ This guide walks through configuring signature verification, replay-window check
 | Requirement | Minimum Version / Scope | Verification Command |
 | :--- | :--- | :--- |
 | Node.js Runtime | `>= 20.11 LTS` | `node --version` |
-| Webhook Signing secrets | `WEBHOOK_SIGNING_SECRET` env var set | `test -n "$WEBHOOK_SIGNING_SECRET"` |
+| Webhook Signing Secret | `WEBHOOK_SIGNING_SECRET` env var set | `test -n "$WEBHOOK_SIGNING_SECRET"` |
 | PostgreSQL Ledger Table | `processed_webhook_events(event_id PRIMARY KEY)` | `psql "$DATABASE_URL" -c "\d processed_webhook_events"` |
 
 ## Procedure
@@ -98,7 +98,7 @@ Expected response status is `202 Accepted` with `"duplicate_suppressed": true` o
 
 | HTTP Status | Meaning | Retry Policy | Operator Action |
 | :--- | :--- | :--- | :--- |
-| `400 Bad Request` | Signature mismatch or timestamp skew `> 300s` | Do not retry | Rotate secrets or sync host NTP clock |
+| `400 Bad Request` | Signature mismatch or timestamp skew `> 300s` | Do not retry | Rotate secret or sync host NTP clock |
 | `408 / 429` | Downstream timeout or ingress rate cap | Exponential backoff + jitter | Scale worker pool and inspect queue lag |
 | `500 / 503` | Transient database or upstream failure | Retry up to 12 attempts (24h) | Inspect dead-letter queue and replay batch |
 
