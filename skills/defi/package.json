@@ -8,8 +8,5 @@
     "check": "node scripts/check-defi.mjs --json",
     "check:strict": "node scripts/check-defi.mjs --strict",
     "check:schema": "node scripts/check-defi.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
