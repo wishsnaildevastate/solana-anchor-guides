@@ -1,6 +1,6 @@
 ---
 name: crypto
-description: "Production cryptocurrency market-data and execution engineering enforcing fixed-point Decimal accounting, L2 orderbook slippage bounds, stale-quote circuit breakers, and recvWindow-guarded HMAC-SHA256 API signing."
+description: "Production cryptocurrency market-data and execution engineering enforcing fixed-point Decimal accounting, L2 orderbook slippage bounds, stale-quote circuit breakers, and recvWindow-guarded HMAC-SHA256 API signing (run `node .agents/skills/crypto/scripts/check-crypto.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web3 And Blockchain"

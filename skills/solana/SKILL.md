@@ -1,6 +1,6 @@
 ---
 name: solana
-description: "Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump derivation, checked u64 lamport arithmetic, SPL Token2022 CPIs, and compute-unit discipline."
+description: "Production native Solana program engineering covering strict account-owner/signer validation, canonical PDA bump derivation, checked u64 lamport arithmetic, SPL Token2022 CPIs, and compute-unit discipline (run `node .agents/skills/solana/scripts/check-solana.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web3 And Blockchain"

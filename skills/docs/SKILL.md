@@ -1,6 +1,6 @@
 ---
 name: docs
-description: "Production technical documentation engineering built on Diataxis separation (tutorials, how-to guides, reference, explanation), machine-validated frontmatter ownership, runnable code verification, and CI link integrity."
+description: "Production technical documentation engineering built on Diataxis separation (tutorials, how-to guides, reference, explanation), machine-validated frontmatter ownership, runnable code verification, and CI link integrity (run `node .agents/skills/docs/scripts/check-docs.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"

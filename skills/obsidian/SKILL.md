@@ -1,6 +1,6 @@
 ---
 name: obsidian
-description: "Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization."
+description: "Production Obsidian vault engineering covering strict Properties YAML schemas, atomic note linking, Maps of Content (MOCs), Dataview query contracts, and git-clean cross-platform vault synchronization (run `node .agents/skills/obsidian/scripts/check-obsidian.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"

@@ -1,6 +1,6 @@
 ---
 name: email
-description: "Production transactional email architecture enforcing strict SPF/DKIM/DMARC alignment, RFC 8058 one-click unsubscribe headers, hard-bounce suppression lists, and idempotent queue dispatch."
+description: "Production transactional email architecture enforcing strict SPF/DKIM/DMARC alignment, RFC 8058 one-click unsubscribe headers, hard-bounce suppression lists, and idempotent queue dispatch (run `node .agents/skills/email/scripts/check-email.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Customer Messaging And Comms"

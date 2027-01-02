@@ -1,6 +1,6 @@
 ---
 name: anchor
-description: "Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs."
+description: "Production Solana Anchor program engineering covering canonical PDA derivation, strict `#[derive(Accounts)]` constraints, checked arithmetic, rent-safe closure, and SPL `transfer_checked` CPIs (run `node .agents/skills/anchor/scripts/check-anchor.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web3 And Blockchain"

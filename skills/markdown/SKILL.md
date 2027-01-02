@@ -1,6 +1,6 @@
 ---
 name: markdown
-description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps."
+description: "Production Markdown parsing and rendering architecture enforcing CommonMark/GFM AST compilation, strict HTML sanitization with protocol allowlists, deterministic heading anchors, and bounded input caps (run `node .agents/skills/markdown/scripts/check-markdown.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Docs And Knowledge Workspaces"

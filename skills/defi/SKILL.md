@@ -1,6 +1,6 @@
 ---
 name: defi
-description: "Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard token handling, ERC-4626 inflation guards, and Foundry stateful invariant testing."
+description: "Production DeFi smart contract architecture enforcing Checks-Effects-Interactions (CEI), SafeERC20 non-standard token handling, ERC-4626 inflation guards, and Foundry stateful invariant testing (run `node .agents/skills/defi/scripts/check-defi.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web3 & Blockchain"

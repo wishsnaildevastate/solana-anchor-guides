@@ -1,6 +1,6 @@
 ---
 name: web3
-description: "Production EVM Web3 client and indexing architecture using viem fallback RPC transports, strict bigint wei arithmetic, confirmation-depth finality buffers, parent-hash reorg rollback, and EIP-4361 SIWE authentication."
+description: "Production EVM Web3 client and indexing architecture using viem fallback RPC transports, strict bigint wei arithmetic, confirmation-depth finality buffers, parent-hash reorg rollback, and EIP-4361 SIWE authentication (run `node .agents/skills/web3/scripts/check-web3.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Web3 And Blockchain"

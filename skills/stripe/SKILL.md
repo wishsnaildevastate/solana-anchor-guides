@@ -1,6 +1,6 @@
 ---
 name: stripe
-description: "Production Stripe integration patterns enforcing raw-body webhook signature verification, transactional event-ID deduplication, integer minor-unit accounting, and server-authoritative entitlement reconciliation."
+description: "Production Stripe integration patterns enforcing raw-body webhook signature verification, transactional event-ID deduplication, integer minor-unit accounting, and server-authoritative entitlement reconciliation (run `node .agents/skills/stripe/scripts/check-stripe.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Payments And Billing"
